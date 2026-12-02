@@ -1,0 +1,6 @@
+.env
+client_secret.json
+.publish.lock
+__pycache__/
+.venv/
+Posts/
