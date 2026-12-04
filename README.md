@@ -25,4 +25,4 @@ python main.py --dry-run
 python main.py
 ```
 
-The dry run checks the local inputs without credentials. The normal run publishes live after all folders pass validation. It skips a folder if either its SEO title or its original H1 text matches a live post title. If publishing stops with an error, correct it and rerun.
+The dry run checks the local inputs without credentials. The normal run publishes live after all folders pass validation. It skips a folder if either its SEO title or its original H1 text matches a live post title. There is a 30-second wait between new posts. Duplicate checks run immediately. If publishing stops with an error, correct it and rerun.

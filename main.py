@@ -3,6 +3,7 @@ import hashlib
 import os
 import re
 import sys
+import time
 from dataclasses import dataclass
 from html import escape, unescape
 from pathlib import Path
@@ -130,12 +131,16 @@ def live_titles(posts, blog_id: str) -> set[str]:
 
 def publish(posts, blog_id: str, batch: list[Post]) -> None:
     titles = live_titles(posts, blog_id)
+    published_post = False
     for post in batch:
         folder = post.cover.parent.name
         # Older runs published the H1 as the Blogger title.
         if post.title in titles or post.heading_title in titles:
             print(f"Skipped {folder} (title already published)")
             continue
+        if published_post:
+            print(f"Waiting 30 seconds before publishing {folder}...", flush=True)
+            time.sleep(30)
         try:
             cover_url = upload_cover(post.cover)
             result = posts.insert(
@@ -144,6 +149,7 @@ def publish(posts, blog_id: str, batch: list[Post]) -> None:
         except PUBLISH_ERRORS as exc:
             raise RuntimeError(f"{folder}: {exc}") from exc
         titles.add(post.title)
+        published_post = True
         print(f"Published {folder} → {result.get('url') or result['id']}")
 
 
