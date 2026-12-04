@@ -75,11 +75,11 @@ def read_post(folder: Path) -> Post:
     if not heading_title or not (article[:heading.start()] + article[heading.end():]).strip():
         raise ValueError("article must have a title and body")
 
-    # Checklist fields belong to the article's chat turn.
+    # Checklist fields belong to this chat turn. Gemini may add notes after a value.
     checklist = re.split(r"^## chat-\d+\s*$", export[block.end():], maxsplit=1, flags=re.M)[0]
     fields = dict(re.findall(
         r"^\s*\d+\.\s+\*\*(SEO Title \(Search Preview\)|Blogspot Labels|Featured Image Alt Text):\*\*"
-        r"\s*`([^`\n]*)`\s*$",
+        r"\s*`([^`\n]*)`",
         checklist,
         flags=re.M,
     ))
